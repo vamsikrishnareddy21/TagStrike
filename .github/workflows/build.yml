@@ -12,7 +12,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -q TagStrike.zip && cd TagStrike && gradle assembleDebug
+      - run: |
+          unzip -q TagStrike.zip
+          cd TagStrike
+          sed -i "s#mavenCentral()#maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral()#g" settings.gradle
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: TagStrike-apk
